@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /stand/
+Allow: /register
+Disallow: /panel/
+Disallow: /admin/
+Disallow: /export/
+Disallow: /api/
+Disallow: /livewire/
+Disallow: /login
+
+Sitemap: /sitemap.xml
