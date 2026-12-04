@@ -36,12 +36,12 @@ class DailyPassController extends Controller
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
-                $q->where('guest_name', 'ilike', "%{$search}%")
-                    ->orWhere('guest_dni', 'like', "%{$search}%")
+                $q->whereLike('guest_name', "%{$search}%")
+                    ->orWhereLike('guest_dni', "%{$search}%")
                     ->orWhereHas('member', function ($mq) use ($search) {
-                        $mq->where('first_name', 'ilike', "%{$search}%")
-                            ->orWhere('last_name', 'ilike', "%{$search}%")
-                            ->orWhere('member_number', 'ilike', "%{$search}%");
+                        $mq->whereLike('first_name', "%{$search}%")
+                            ->orWhereLike('last_name', "%{$search}%")
+                            ->orWhereLike('member_number', "%{$search}%");
                     });
             });
         }

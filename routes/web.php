@@ -12,6 +12,7 @@ use App\Http\Controllers\FeeController;
 use App\Http\Controllers\GatekeeperController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\MemberPortalController;
+use App\Http\Controllers\MembershipPlanController;
 use Illuminate\Support\Facades\Route;
 
 // Redirección inicial
@@ -91,5 +92,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/instalaciones', [FacilityController::class, 'index'])->name('instalaciones.index');
         Route::post('/instalaciones', [FacilityController::class, 'store'])->name('instalaciones.store');
         Route::put('/instalaciones/{facility}', [FacilityController::class, 'update'])->name('instalaciones.update');
+
+        // Gestión del Club: Planes de Membresía
+        Route::get('/planes', [MembershipPlanController::class, 'index'])->name('planes.index');
+        Route::post('/planes', [MembershipPlanController::class, 'store'])->name('planes.store');
+        Route::put('/planes/{membershipPlan}', [MembershipPlanController::class, 'update'])->name('planes.update');
+        Route::patch('/planes/{membershipPlan}/toggle', [MembershipPlanController::class, 'toggleStatus'])->name('planes.toggle');
+        Route::delete('/planes/{membershipPlan}', [MembershipPlanController::class, 'destroy'])->name('planes.destroy');
     });
 });

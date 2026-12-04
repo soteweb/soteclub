@@ -60,9 +60,9 @@ class GatekeeperController extends Controller
 
         // Buscar primero como socio titular
         $member = Member::with(['membershipPlan', 'familyMembers', 'fees'])
-            ->where('member_number', 'ilike', $identifier)
+            ->whereLike('member_number', $identifier)
             ->orWhere('dni', $identifier)
-            ->orWhere('email', 'ilike', $identifier)
+            ->orWhereLike('email', $identifier)
             ->first();
 
         $familyMember = null;

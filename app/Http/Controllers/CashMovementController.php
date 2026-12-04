@@ -41,9 +41,9 @@ class CashMovementController extends Controller
 
         if ($search) {
             $query->where(function ($q) use ($search) {
-                $q->where('concept', 'ilike', "%{$search}%")
-                    ->orWhere('voucher_number', 'ilike', "%{$search}%")
-                    ->orWhere('notes', 'ilike', "%{$search}%");
+                $q->whereLike('concept', "%{$search}%")
+                    ->orWhereLike('voucher_number', "%{$search}%")
+                    ->orWhereLike('notes', "%{$search}%");
             });
         }
 

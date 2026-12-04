@@ -26,9 +26,9 @@ class CashierController extends Controller
             $selectedMember = Member::with(['membershipPlan', 'fees' => function ($q) {
                 $q->orderBy('period');
             }])
-                ->where('member_number', 'ilike', trim($search))
+                ->whereLike('member_number', trim($search))
                 ->orWhere('dni', trim($search))
-                ->orWhere('email', 'ilike', trim($search))
+                ->orWhereLike('email', trim($search))
                 ->first();
         }
 
